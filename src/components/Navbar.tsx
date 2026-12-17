@@ -92,6 +92,7 @@ export function Navbar({
             { label: "Fresh Aisle", href: "#aisle" },
             { label: "Farm Story", href: "#story" },
             { label: "Harvest Box", href: "#impact" },
+            { label: "Ask Query", href: "#query" },
           ].map((link) => (
             <a
               key={link.href}

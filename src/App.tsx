@@ -9,6 +9,7 @@ import { CategoryShowcase } from "@/components/CategoryShowcase";
 import { FeaturedAisle } from "@/components/FeaturedAisle";
 import { FarmStorySection } from "@/components/FarmStorySection";
 import { ImpactSection } from "@/components/ImpactSection";
+import { QuerySection } from "@/components/QuerySection";
 import { CartDrawer } from "@/components/CartDrawer";
 import { FooterSection } from "@/components/FooterSection";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -138,6 +139,8 @@ export function App() {
             <FarmStorySection onAddBox={handleAdd} />
 
             <ImpactSection />
+
+            <QuerySection />
           </main>
 
           <FooterSection />
