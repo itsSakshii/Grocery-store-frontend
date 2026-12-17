@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Emerald Isle Brand Palette */
+    --bg-offwhite: #f9f4ee;
+    --surface-cream: #fffdf9;
+    --surface-linen: #f2ebe1;
+    --winter-fern: #69a28f;
+    --winter-fern-deep: #24473b;
+    --winter-fern-ink: #1e352d;
+    --submerged: #6cbc9f;
+    --frosted-teal: #b1d9b7;
+    --sage-leaf: #cedab2;
+    --silver-moss: #d6e8ac;
+    --emerald-gold: #b8963e;
+
+    /* shadcn/ui semantic variables mapped to Emerald Isle */
+    --background: 33 44% 95%;
+    --foreground: 160 28% 16%;
+    --card: 40 67% 99%;
+    --card-foreground: 160 28% 16%;
+    --popover: 40 67% 99%;
+    --popover-foreground: 160 28% 16%;
+    --primary: 160 23% 52%;
+    --primary-foreground: 33 44% 97%;
+    --secondary: 78 36% 78%;
+    --secondary-foreground: 160 28% 16%;
+    --muted: 34 30% 91%;
+    --muted-foreground: 160 15% 36%;
+    --accent: 129 33% 77%;
+    --accent-foreground: 160 28% 16%;
+    --destructive: 8 68% 52%;
+    --destructive-foreground: 33 44% 97%;
+    --border: 80 22% 83%;
+    --input: 80 22% 83%;
+    --ring: 160 23% 52%;
+    --radius: 1rem;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: var(--bg-offwhite);
+    color: var(--winter-fern-ink);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+
+  .font-script {
+    font-family: "Caveat", cursive;
+  }
+}
+
+/* Native CSS Scroll-Driven Progress Bar with feature detection */
+.scroll-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress-bar {
+      animation: grow-progress linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0% 100%;
+    }
+  }
+}
+
+@keyframes grow-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Smooth Infinite Marquee (compositor transform only + accessible pause state) */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track[data-paused="false"] {
+    animation: marquee-scroll 34s linear infinite;
+  }
+}
+
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* Gentle Botanical Float (GPU transform only, reduced-motion safe) */
+@keyframes botanical-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-botanical-float {
+    animation: botanical-float 6s ease-in-out infinite;
+  }
+  .animate-botanical-float-slow {
+    animation: botanical-float 8.5s ease-in-out 1.2s infinite;
+  }
+}
+
+/* Subtle organic grain overlay on off-white */
+.linen-texture {
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(177, 217, 183, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(214, 232, 172, 0.28) 0%, transparent 40%),
+    radial-gradient(circle at 70% 80%, rgba(108, 188, 159, 0.14) 0%, transparent 50%);
+}
